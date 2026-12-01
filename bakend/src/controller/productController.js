@@ -12,6 +12,10 @@ exports.addProduct = async(req , res) => {
             return res.status(400).json({message : "Name , price , category are required"})
         }
 
+        if(!req.file){
+            return res.status(400).json({message : "Product image is required"})
+        }
+
         // upload img to cloudinary
 
         const uploadImage = () => {

@@ -132,3 +132,39 @@ exports.logout = async(req , res) => {
     }
 
 }
+
+// get logged in user profile
+
+exports.getUserProfile = async(req , res) => {
+
+    try{
+        // middleware mathi user id melvo
+
+        const user = await User.findById(req.userId).select("-password")
+
+        if(!user){
+            return res.status(404).json({message : "User not found"})
+        }
+
+        // to send user details to frontend
+
+        return res.status(200).json({message : "Profile fetched successfully" , 
+            user:{
+                id:user._id,
+                name:user.name,
+                email:user.email,
+                role : user.role
+            }
+        })
+
+    }catch(error){
+         return res.status(500).json({
+            success:false,
+            message:"Failed to fetch user profile"
+        })
+
+
+    }
+
+
+}

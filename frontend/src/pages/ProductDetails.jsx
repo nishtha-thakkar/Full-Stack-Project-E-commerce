@@ -8,6 +8,7 @@ import{
     ShoppingBag,
     ShieldCheck
 } from "lucide-react"
+import { addToCart } from '../components/cart/cartSlice';
 
 const ProductDetails = () => {
 
@@ -28,6 +29,11 @@ const ProductDetails = () => {
 
    const error =useSelector((state) => state.product.error)
 
+      
+   
+  
+ 
+
     useEffect(() => {
         if(products.length === 0){
             dispatch(fetchProducts());
@@ -35,14 +41,36 @@ const ProductDetails = () => {
     } ,[dispatch , products.length])
 
 
+     // get cart from redux
+
+   const{
+    loading : cartLoading,
+    error :cartError,
+    message:cartMessage
+} = useSelector((state) => state.cart)
+
+
+    
+ 
+
+    
+
+
+
     // const products = useSelector((state) => state.product.products);
       
 
     const product = products.find((item) => String(item._id || item.id) === String(id))
 
-   console.log("id :" , id )
-   console.log("first product : " , products[0])
-   console.log("matched product : " , product)
+// add product to cart
+
+const handleAddToCart = () => {
+
+        dispatch(addToCart({
+        productId : product._id,
+        quantity : quantity
+    }))
+}
 
    if(loading){
     return <p className='p-10'>Loading product..</p>
@@ -51,6 +79,9 @@ const ProductDetails = () => {
    if(error){
     return <p className='p-10 text-red-500'>{error}</p>
    }
+
+   
+
   
   return (
    <section className='mx-auto max-w-7xl px-4 py-10'>
@@ -150,11 +181,31 @@ const ProductDetails = () => {
 
     <button
         type="button"
-        className="mt-7 flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-linear-to-r from-[#8B2942] to-[#B84C68] px-6 py-4 text-base font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+        onClick={handleAddToCart}
+        disabled={cartLoading}
+        className="mt-7 flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-linear-to-r from-[#8B2942] to-[#B84C68] px-6 py-4 text-base font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
     >
         <ShoppingBag size={21} />
-        Add to Cart
+         
+         {cartLoading ? "Adding to cart..." : "Add to cart"}
+
     </button>
+
+    {/* cart success message */}
+
+    {cartMessage && (
+        <p className='mt-3 text-center text-sm font-medium text-green-600'>
+            {cartMessage}
+        </p>
+    )}
+
+    {/* cart error message */}
+
+    {cartError && (
+        <p className='mt-3 text-center text-sm font-medium text-red-600'>
+            {cartError}
+        </p>
+    )}
 
     {/* Shopping Information */}
 
