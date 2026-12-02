@@ -1,5 +1,6 @@
 import{createAsyncThunk, createSlice} from "@reduxjs/toolkit"
 import axios from "axios"
+import API_URL from "../../pages/config/api.js"
 
 // registration new user using bakend api
 
@@ -10,7 +11,7 @@ export const registerNewUser = (
         async(registrationDetails , {rejectWithValue}) => {
             try{
 
-                const response = await axios.post("http://localhost:8080/giva/website/register" , 
+                const response = await axios.post(`${API_URL}/giva/website/register` , 
                     registrationDetails,{
                         withCredentials : true
                     }
@@ -40,7 +41,7 @@ export const loginUser = createAsyncThunk(
     async({email , password} , 
         {rejectWithValue}) => {
             try{
-                const response = await axios.post("http://localhost:8080/giva/website/login" , 
+                const response = await axios.post(`${API_URL}/giva/website/login` , 
                     {
                         email,
                         password
@@ -75,7 +76,7 @@ export const logoutUser = createAsyncThunk(
 
             // Backend logout API call
             const response = await axios.post(
-                "http://localhost:8080/giva/website/logout",
+                `${API_URL}/giva/website/logout`,
                 {},
                 {
                     withCredentials: true
@@ -105,7 +106,7 @@ export const getUserProfile = createAsyncThunk(
 
         try{
 
-            const response = await axios.get("http://localhost:8080/giva/website/profile" , 
+            const response = await axios.get(`${API_URL}/giva/website/profile` , 
                 {
                     withCredentials :true,
                 }

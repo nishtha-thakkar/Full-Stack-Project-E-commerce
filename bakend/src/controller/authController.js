@@ -1,6 +1,8 @@
 const User = require("../model/user")
 const bcrypt = require("bcryptjs") 
 const { generateToken } = require("../utils/generateToken")
+const dotenv = require("dotenv")
+dotenv.config()
 
 
 // auth controller means register and login
@@ -118,7 +120,11 @@ exports.login = async(req , res) => {
 exports.logout = async(req , res) => {
     try{
 
-        res.clearCookie("token");
+        res.clearCookie("token" , {
+            httpOnly : true,
+            secure:process.env.NODE_ENV === "production" ? true : false,
+            sameSite : "lax"
+        });
         return res.status(200).json({
             success:true,
             message:"Logout successfully"

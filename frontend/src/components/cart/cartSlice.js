@@ -2,6 +2,7 @@
 import{createAsyncThunk, createSlice} from "@reduxjs/toolkit"
 import axios from "axios"
 // add to cart
+import API_URL from "../../pages/config/api.js"
 
 export const addToCart = createAsyncThunk(
 
@@ -11,7 +12,7 @@ export const addToCart = createAsyncThunk(
     {rejectWithValue}) => {
         try{
 
-            const response = await axios.post("http://localhost:8080/giva/website/cart/add-to-cart" , 
+            const response = await axios.post(`${API_URL}/giva/website/cart/add-to-cart` , 
 
                 {
                     productId,
@@ -46,7 +47,7 @@ export const getCart = createAsyncThunk(
     async(__, {rejectWithValue}) => { // _- api ma koi argument mokalvani nthi
         try{
 
-            const response = await axios.get("http://localhost:8080/giva/website/cart/get-cart" , 
+            const response = await axios.get(`${API_URL}/giva/website/cart/get-cart` , 
                 {
                     withCredentials : true // to send jwt cookies
 
@@ -75,7 +76,7 @@ export const updateCartQuantity = createAsyncThunk(
         {rejectWithValue}) => {
             try{
 
-                const response = await axios.put("http://localhost:8080/giva/website/cart/update-cart" , 
+                const response = await axios.put(`${API_URL}/giva/website/cart/update-cart` , 
                     {
                         productId,
                         quantity
@@ -110,7 +111,7 @@ export const removeFromCart = createAsyncThunk (
          {rejectWithValue}) => {
         try{
 
-            const response = await axios.delete("http://localhost:8080/giva/website/cart/remove-from-cart" , 
+            const response = await axios.delete(`${API_URL}/giva/website/cart/remove-from-cart` , 
                 {
                     data:{productId},
                     withCredentials : true  // login cookie send krva mate

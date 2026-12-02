@@ -1,6 +1,8 @@
-const API_URL = "http://localhost:8080/giva/website/order";
+import BASE_URL from "../../pages/config/api.js"
+const API_URL = `${BASE_URL}/giva/website/order`;
 import { createAsyncThunk, createSlice} from "@reduxjs/toolkit";
 import axios from "axios";
+
 
 // user no order place krva mate
 
@@ -126,7 +128,7 @@ export const getMyOrders = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const response = await axios.get(
-        "http://localhost:8080/giva/website/order/my-orders",
+       `${API_URL}/my-orders`,
         {
           withCredentials: true
         }

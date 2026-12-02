@@ -14,7 +14,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <h2 className="font-serif text-3xl tracking-[5px] text-[#8B2942]">
-              GIVA
+              ZIVA
             </h2>
 
             <p className="mt-4 text-sm leading-6 text-gray-600">

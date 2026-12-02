@@ -14,7 +14,7 @@ exports.generateToken = (id , res) => {
         expires:new Date (Date.now() + Number( process.env.JWT_EXPIRIES) * 24 * 60 * 60 * 1000) ,
 
         httpOnly : true,
-        secure:false,
+        secure:process.env.NODE_ENV === "production" ? true : false,
         sameSite : "lax"
 
     }

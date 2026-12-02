@@ -1,12 +1,13 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
+import API_URL from "../../pages/config/api.js";
 
 export const fetchProducts = createAsyncThunk(
   "products/fetchProducts",
   async (__, { rejectWithValue }) => {
     try {
       const response = await axios.get(
-        "http://localhost:8080/giva/website/product/get-product",
+        `${API_URL}/giva/website/product/get-product`,
       );
       console.log("response", response.data);
       return response.data;
@@ -29,7 +30,7 @@ export const addProduct = createAsyncThunk(
 
     try {
       const response = await axios.post(
-        "http://localhost:8080/giva/website/product/add-product",
+        `${API_URL}/giva/website/product/add-product`,
 
         formData,
         {
@@ -52,7 +53,7 @@ export const updateProduct = createAsyncThunk(
   async ({ id, productData }, { rejectWithValue }) => {
     try {
       const response = await axios.put(
-        `http://localhost:8080/giva/website/product/update-product/${id}`,
+        `${API_URL}/giva/website/product/update-product/${id}`,
         productData,
         {
           withCredentials: true,
@@ -78,7 +79,7 @@ export const deleteProduct = createAsyncThunk(
     try {
 
       const response = await axios.delete(
-        `http://localhost:8080/giva/website/product/delete-product/${id}`,
+        `${API_URL}/giva/website/product/delete-product/${id}`,
         {
           withCredentials: true
         }

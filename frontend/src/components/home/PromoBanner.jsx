@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 // Import Banner Image
-import promoBanner from "../../../public/images/promo-banner/promo-banner.jpg";
+const promoBanner = "/images/promo-banner/promo-banner.jpg";
 
 const PromoBanner = () => {
   return (
