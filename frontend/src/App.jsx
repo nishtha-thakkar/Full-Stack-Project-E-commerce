@@ -3,7 +3,7 @@ import './App.css'
 
 import MainLayout from './components/layout/MainLayout'
 import Home from './pages/Home'
-import ProductDetails from './pages/productDetails'
+import ProductDetails from './pages/ProductDetails'
 import Shop from './components/shop/Shop'
 import CartDetails from './pages/CartDetails'
 import Register from './pages/Register'
